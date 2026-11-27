@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbie shop — Территория красоты</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8fb;
+    color: #49333e;
+    line-height: 1.6;
+}
+
+:root {
+    --pink: #ed80ad;
+    --dark-pink: #d94f8c;
+    --light-pink: #ffe5f0;
+    --white: #ffffff;
+}
+
+header {
+    background: linear-gradient(135deg, #ffe0ed, #fff5fa);
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 46px;
+    font-weight: bold;
+    color: var(--dark-pink);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #49333e;
+}
+
+.subtitle {
+    font-size: 17px;
+    margin-top: 8px;
+    color: #805c6d;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 30px;
+    background: var(--dark-pink);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #b93670;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 55px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: var(--dark-pink);
+    margin-bottom: 35px;
+}
+
+/* Преимущества */
+
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.advantage {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #ed80ad18;
+}
+
+.advantage .icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* Услуги */
+
+.services {
+    background: #fff0f6;
+    max-width: 100%;
+}
+
+.services-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #ffe0ed;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #ed80ad30;
+}
+
+.service-card h3 {
+    color: #d94f8c;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #49333e;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Галерея */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-item {
+    height: 230px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bd638b;
+    font-size: 17px;
+    text-align: center;
+    border: 2px dashed #ed9cbd;
+}
+
+/* Контакты */
+
+.contacts {
+    background: #fff0f6;
+    max-width: 100%;
+}
+
+.contacts-inner {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-info {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 5px 20px #ed80ad18;
+}
+
+.contact-info p {
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.contact-info a {
+    color: var(--dark-pink);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.whatsapp {
+    background: #25D366;
+}
+
+.whatsapp:hover {
+    background: #1da851;
+}
+
+/* Подвал */
+
+footer {
+    background: #49333e;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 700px) {
+    .logo {
+        font-size: 36px;
+    }
+
+    header {
+        padding: 50px 15px;
+    }
+
+    .advantages {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 210px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    section {
+        padding: 40px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ШАПКА -->
+<header>
+    <div class="logo">Barbie <span>shop</span> 🌸</div>
+    <p class="subtitle">Территория красоты в Новокосино</p>
+    <a href="#contacts" class="btn">Записаться ♡</a>
+</header>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<section>
+    <h2 class="section-title">Почему выбирают нас?</h2>
+
+    <div class="advantages">
+        <div class="advantage">
+            <div class="icon">💅</div>
+            <h3>Опытные мастера</h3>
+            <p>Профессиональный уход и внимание к каждой детали.</p>
+        </div>
+
+        <div class="advantage">
+            <div class="icon">⭐</div>
+            <h3>Рейтинг 4.9</h3>
+            <p>Высокая оценка на Яндекс.Картах.</p>
+        </div>
+
+        <div class="advantage">
+            <div class="icon">📍</div>
+            <h3>Удобное расположение</h3>
+            <p>Новокосинская улица, 32.</p>
+        </div>
+    </div>
+</section>
+
+<!-- УСЛУГИ -->
+<div class="services">
+    <section class="services-inner">
+        <h2 class="section-title">Наши услуги</h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>💅 Маникюр</h3>
+                <p>Красивые и ухоженные ногти.</p>
+                <p class="price">от 1500 руб.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>🦶 Педикюр</h3>
+                <p>Забота о красоте и здоровье ваших ножек.</p>
+                <p class="price">от 2000 руб.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>👁️ Наращивание ресниц</h3>
+                <p>Выразительный взгляд и эффектные ресницы.</p>
+                <p class="price">от 1800 руб.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>✨ Коррекция бровей</h3>
+                <p>Идеальная форма и ухоженный образ.</p>
+                <p class="price">от 800 руб.</p>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<!-- ГАЛЕРЕЯ -->
+<section>
+    <h2 class="section-title">Наша атмосфера</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            Фото салона №1
+        </div>
+
+        <div class="gallery-item">
+            Фото работ №2
+        </div>
+
+        <div class="gallery-item">
+            Фото интерьера №3
+        </div>
+
+    </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<div class="contacts" id="contacts">
+    <section class="contacts-inner">
+
+        <h2 class="section-title">Ждём вас в гости 💗</h2>
+
+        <div class="contact-info">
+
+            <p>📍 <strong>Адрес:</strong></p>
+            <p>Новокосинская улица, 32</p>
+
+            <p>📞 <strong>Телефон:</strong></p>
+            <p>Уточните номер телефона салона</p>
+
+            <a
+                href="https://wa.me/79999999999"
+                class="btn whatsapp"
+                target="_blank">
+                Написать в WhatsApp
+            </a>
+
+        </div>
+
+    </section>
+</div>
+
+<!-- ПОДВАЛ -->
+<footer>
+    <p>© 2026 Barbie shop — Территория красоты</p>
+    <p>Создано с любовью 💗</p>
+</footer>
+
+</body>
+</html>
