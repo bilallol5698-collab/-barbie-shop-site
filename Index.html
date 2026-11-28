@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>БлэкЛайн — премиальный детейлинг-центр</title>
+<meta name="description" content="Blackline Detailing: бронирование, тонирование, полировка и химчистка салона для премиум-автомобилей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --navy:#0a1226; --navy2:#101c3a; --line:rgba(255,255,255,.09);
+  --blue:#2f6bff; --blue2:#1b3fa8; --gold:#d4af6a; --text:#f4f6fb; --muted:#9aa5bd;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:96px 0}
+.eyebrow{font-family:var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-size:.95rem;font-weight:600;margin-bottom:10px}
+h2{font-family:var(--display);text-transform:uppercase;font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1;letter-spacing:.02em;margin-bottom:48px}
+
+/* Buttons: glossy, sweep highlight, blue -> gold on hover */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;padding:18px 42px;border-radius:6px;font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,#4a82ff 0,var(--blue) 45%,var(--blue2) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 30px -10px rgba(47,107,255,.7);
+  transition:background .4s,color .4s,transform .35s,box-shadow .4s}
+.btn::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover{background:linear-gradient(180deg,#f0d392 0,var(--gold) 50%,#a9813c 100%);color:#0a0a0a;transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 34px -10px rgba(212,175,106,.7)}
+.btn:hover::before{left:130%}
+.btn-big{padding:22px 56px;font-size:1.35rem}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:80px 0;overflow:hidden;
+  background:radial-gradient(ellipse at 75% 20%,#16316f 0,transparent 55%),radial-gradient(ellipse at 10% 100%,#0c1c45 0,transparent 50%),linear-gradient(180deg,var(--navy) 0,var(--bg) 100%)}
+.hero::before{content:"";position:absolute;inset:-20% auto -20% -40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-20deg);animation:gloss 7s ease-in-out infinite}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .wrap{position:relative}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:.01em;font-size:clamp(4rem,15vw,10.5rem)}
+.hero h1 span{display:block;background:linear-gradient(180deg,#fff 0,#7f9bd6 55%,#2a3d6e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 small{display:block;font-size:.26em;letter-spacing:.5em;color:var(--gold);margin-top:18px;font-weight:600}
+.slogan{font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--muted);max-width:30ch;margin:30px 0 42px;border-left:3px solid var(--gold);padding-left:18px}
+
+/* Advantages */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.perk{position:relative;padding:34px 26px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(160deg,var(--navy2) 0,var(--navy) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .4s,border-color .4s,box-shadow .4s}
+.perk:hover{transform:translateY(-6px);border-color:rgba(212,175,106,.6);box-shadow:0 20px 40px -20px rgba(47,107,255,.5)}
+.perk b{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--blue);line-height:1}
+.perk h3{font-family:var(--display);text-transform:uppercase;font-size:1.45rem;letter-spacing:.04em;margin:12px 0 8px}
+.perk p{color:var(--muted);font-size:.95rem}
+
+/* Services */
+.services{background:linear-gradient(180deg,var(--bg),var(--navy) 50%,var(--bg))}
+.rows{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:20px;padding:30px 12px;border-bottom:1px solid var(--line);transition:background .4s,padding .4s}
+.row:hover{background:linear-gradient(90deg,rgba(47,107,255,.14),transparent);padding-left:26px}
+.row h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:.04em;flex:1}
+.row p{color:var(--muted);flex:2;font-size:.98rem}
+.row strong{font-family:var(--display);font-size:clamp(1.5rem,3.5vw,2.1rem);color:var(--gold);white-space:nowrap}
+.services .btn{margin-top:44px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shot{--img:none;position:relative;min-height:320px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background-size:cover;background-position:center;
+  background-image:var(--img),linear-gradient(155deg,#1c2f63 0,#0a1226 55%,#05070d 100%);transition:transform .5s,border-color .5s}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.1) 48%,transparent 60%);transform:translateX(-100%);transition:transform .9s}
+.shot:hover{transform:translateY(-6px);border-color:var(--gold)}
+.shot:hover::after{transform:translateX(100%)}
+.shot span{position:absolute;left:16px;bottom:14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:1rem;font-weight:600;color:#fff;text-shadow:0 2px 10px #000}
+
+/* Contacts */
+.card{position:relative;padding:64px 32px;border-radius:14px;text-align:center;border:1px solid rgba(212,175,106,.35);
+  background:radial-gradient(ellipse at 50% 0,#16316f 0,var(--navy) 60%);box-shadow:0 30px 70px -30px rgba(47,107,255,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.card h2{margin-bottom:22px}
+.card p{font-size:1.15rem;color:var(--muted)}
+.phone{display:inline-block;font-family:var(--display);font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:.06em;margin:12px 0 30px;transition:color .3s}
+.phone:hover{color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
+
+/* Animations */
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes gloss{0%,20%{left:-45%}60%,100%{left:120%}}
+.hero .wrap>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.15s}.hero .wrap>*:nth-child(3){animation-delay:.3s}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .perk.reveal:nth-child(2),.js .shot.reveal:nth-child(2){transition-delay:.1s}
+.js .perk.reveal:nth-child(3),.js .shot.reveal:nth-child(3){transition-delay:.2s}
+.js .perk.reveal:nth-child(4),.js .shot.reveal:nth-child(4){transition-delay:.3s}
+
+@media (max-width:900px){
+  .perks,.gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  section{padding:68px 0}
+  .perks,.gallery{grid-template-columns:1fr}
+  .shot{min-height:240px}
+  .row{flex-wrap:wrap;gap:6px 16px}
+  .row h3{flex:1 1 60%}.row p{flex:1 1 100%;order:3}
+  .hero{min-height:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Детейлинг-центр · Новокосино</p>
+    <h1><span>Blackline</span><small>DETAILING · БЛЭКЛАЙН</small></h1>
+    <p class="slogan">Премиальный уход за вашим авто</p>
+    <a class="btn btn-big" href="https://t.me/USERNAME" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<section id="perks">
+  <div class="wrap">
+    <p class="eyebrow reveal">Почему мы</p>
+    <h2 class="reveal">Преимущества</h2>
+    <div class="perks">
+      <div class="perk reveal"><b>01</b><h3>Опытные мастера</h3><p>Каждая деталь под контролем специалистов с многолетним стажем.</p></div>
+      <div class="perk reveal"><b>02</b><h3>Плёнки премиум-класса</h3><p>Работаем только с проверенными мировыми брендами.</p></div>
+      <div class="perk reveal"><b>03</b><h3>Любые авто</h3><p>От городских седанов до суперкаров и внедорожников.</p></div>
+      <div class="perk reveal"><b>04</b><h3>Гарантия качества</h3><p>Уверены в результате и подтверждаем его гарантией.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">Прайс</p>
+    <h2 class="reveal">Услуги и цены</h2>
+    <div class="rows reveal">
+      <div class="row"><h3>Бронирование</h3><p>Защитная полиуретановая плёнка на кузов и зоны риска.</p><strong>от 25 000 ₽</strong></div>
+      <div class="row"><h3>Тонирование</h3><p>Атермальные и классические плёнки, аккуратная установка.</p><strong>от 5 000 ₽</strong></div>
+      <div class="row"><h3>Полировка</h3><p>Удаление царапин и голограмм, глубокий зеркальный блеск.</p><strong>от 8 000 ₽</strong></div>
+      <div class="row"><h3>Химчистка салона</h3><p>Глубокая очистка кожи, ткани, пластика и потолка.</p><strong>от 6 000 ₽</strong></div>
+    </div>
+    <a class="btn reveal" href="https://t.me/USERNAME" target="_blank" rel="noopener">Записаться на услугу</a>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <p class="eyebrow reveal">Портфолио</p>
+    <h2 class="reveal">Наши работы</h2>
+    <div class="gallery">
+      <!-- Вставьте ссылки на фото вместо ССЫЛКА_1 ... ССЫЛКА_4 -->
+      <div class="shot reveal" style="--img:url('ССЫЛКА_1')"><span>Бронирование</span></div>
+      <div class="shot reveal" style="--img:url('ССЫЛКА_2')"><span>Тонирование</span></div>
+      <div class="shot reveal" style="--img:url('ССЫЛКА_3')"><span>Полировка</span></div>
+      <div class="shot reveal" style="--img:url('ССЫЛКА_4')"><span>Салон</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="card reveal">
+      <p class="eyebrow">Контакты</p>
+      <h2>Ждём вас</h2>
+      <p>Москва, Новокосинская 39</p>
+      <a class="phone" href="tel:+79000000000">+7 (900) 000-00-00</a><br>
+      <a class="btn" href="https://t.me/USERNAME" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Blackline Detailing, Новокосино</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
